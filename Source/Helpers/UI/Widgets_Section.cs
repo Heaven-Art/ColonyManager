@@ -3,6 +3,7 @@
 
 using System;
 using System.Collections.Generic;
+using System.Runtime.CompilerServices;
 using UnityEngine;
 using Verse;
 using static FluffyManager.Constants;
@@ -48,7 +49,10 @@ namespace FluffyManager
                                     string header = null, int id = 0 )
         {
             var hasHeader = !header.NullOrEmpty();
-            id = id != 0 ? id : drawerFunc.GetHashCode();
+            // .NET 10 (RimWorld 1.7) ignores the method in Delegate.GetHashCode(), so sections of one tab would collide.
+            id = id != 0
+                ? id
+                : Gen.HashCombineInt( drawerFunc.Method.GetHashCode(), RuntimeHelpers.GetHashCode( drawerFunc.Target ) );
 
             // header
             if ( hasHeader )
