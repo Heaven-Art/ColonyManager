@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Files in 1.5/ replace the root files with the same path, on RimWorld 1.5 only. They come from the 1.5 branch. -->
+<loadFolders>
+  <v1.5>
+    <li>/</li>
+    <li>1.5</li>
+  </v1.5>
+  <v1.6>
+    <li>/</li>
+  </v1.6>
+  <v1.7>
+    <li>/</li>
+  </v1.7>
+</loadFolders>
